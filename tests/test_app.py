@@ -13,6 +13,8 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):app.checkout(self.u['id'],[{'id':1,'quantity':100}])
   with self.assertRaises(ValueError):app.checkout(self.u['id'],[{'id':1,'quantity':20},{'id':1,'quantity':1}])
  def test_multi_item_order_total(self):self.assertEqual(app.checkout(self.u['id'],[{'id':1,'quantity':1},{'id':2,'quantity':1}])['total'],3798)
+ def test_forms_do_not_use_current_target_after_await(self):
+  js=(Path(__file__).resolve().parents[1]/'app.js').read_text(encoding='utf-8');self.assertNotIn('e.currentTarget.reset',js);self.assertNotIn('e.currentTarget.hidden',js)
 if __name__=='__main__':unittest.main()
 
 
